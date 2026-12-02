@@ -1,0 +1,145 @@
+# LINK PREDICTION — TEST CASES
+
+## Test Case 1: Small Graph
+
+Input:
+7 vertices and 10 edges
+
+K = 5
+
+Expected Output:
+- Total possible edges: 21
+- Nonexistent edges: 11
+- Five Jaccard predictions
+- Five Katz predictions
+
+Actual Output:
+- Highest Jaccard prediction: (4, 7)
+- Jaccard score: 0.666667
+- Highest Katz prediction: (2, 5)
+- Katz score: 0.024130
+
+Status: PASSED
+
+---
+
+## Test Case 2: Full-Size Synthetic Dataset
+
+Input:
+327 vertices and 5,818 edges
+
+K = 10
+
+Expected Output:
+- Total possible edges: 53,301
+- Nonexistent edges: 47,483
+- Ten Jaccard predictions
+- Ten Katz predictions
+
+Actual Output:
+- Highest Jaccard prediction: (161, 282)
+- Jaccard score: 0.202899
+- Highest Katz prediction: (196, 244)
+- Katz score: 21.345509
+
+Status: PASSED
+
+---
+
+## Test Case 3: Empty Dataset
+
+Input:
+An empty text file.
+
+Expected Output:
+- Number of vertices: 0
+- Number of edges: 0
+- No nonexistent edges to predict.
+
+Actual Output:
+No nonexistent edges to predict.
+
+Status: PASSED
+
+---
+
+## Test Case 4: Invalid K Value
+
+Input:
+K = -5
+
+Expected Output:
+The program displays an error message and requests a valid K value.
+
+Status: TO BE TESTED
+
+---
+
+## Test Case 5: Non-Integer Input
+
+Input:
+K = abc
+
+Expected Output:
+Please enter a valid integer.
+
+Status: TO BE TESTED
+
+---
+
+## Test Case 6: Missing Dataset File
+
+Input:
+Dataset file unavailable in the project directory.
+
+Expected Output:
+ERROR: Dataset file not found!
+
+Status: TO BE TESTED
+
+---
+
+## Test Case 7: Complete Graph
+
+Input:
+1 2 1
+2 3 1
+1 3 1
+
+Expected Output:
+- Vertices: 3
+- Existing edges: 3
+- Total possible edges: 3
+- Nonexistent edges: 0
+- No nonexistent edges to predict.
+
+Status: TO BE TESTED
+
+---
+
+## Test Case 8: Duplicate Edges and Self-Loops
+
+Input:
+1 2 1
+2 1 1
+1 1 1
+2 3 1
+
+Expected Output:
+- Vertices: 3
+- Existing edges: 2
+- Total possible edges: 3
+- Nonexistent edges: 1
+- Jaccard score for (1, 3): 1.000000
+
+Status: TO BE TESTED
+
+---
+
+## Test Summary
+
+Total test cases: 8
+Successfully executed: 3
+Pending execution: 5
+
+Note: The full-size dataset used for testing is synthetic. Katz results are based on walk counting.

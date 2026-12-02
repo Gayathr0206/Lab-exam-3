@@ -1,0 +1,82 @@
+# LINK PREDICTION IN SOCIAL NETWORKS
+
+## 1. Project Objective
+
+The objective of this project is to predict potential future connections between unconnected vertices in an undirected social network using Jaccard's coefficient and Katz's score.
+
+## 2. Data Structure Used
+
+The graph is represented using an adjacency list implemented with a Python dictionary of sets.
+
+Each key represents a vertex, and its corresponding set contains all its neighbouring vertices.
+
+Sets provide efficient membership checking, intersection, union and duplicate prevention.
+
+## 3. Dataset
+
+The implementation has been tested using a small sample dataset and a synthetically generated dataset with the following properties:
+
+- Number of vertices: 327
+- Number of edges: 5,818
+- Total possible edges: 53,301
+- Number of nonexistent edges: 47,483
+
+The synthetic dataset is generated for testing because the original dataset is currently unavailable. All edge weights are treated as 1.
+
+## 4. Implementation Design
+
+### Graph Construction
+
+The program reads the input text file line by line. Each line contains two vertex identifiers and an edge weight.
+
+Since the graph is undirected, both vertices are added to each other's adjacency sets. Self-loops and duplicate edges are excluded.
+
+### Identification of Nonexistent Edges
+
+All possible unordered pairs of vertices are generated. Pairs that already exist in the adjacency list are excluded from prediction.
+
+### Jaccard's Coefficient
+
+Jaccard's coefficient measures the similarity between two vertices based on their common neighbours.
+
+JC(u,v) = Number of common neighbours / Total number of distinct neighbours
+
+A higher coefficient indicates greater similarity between the neighbourhoods of the two vertices.
+
+### Katz's Score
+
+Katz's score considers connections of different lengths between two vertices.
+
+The implementation uses:
+
+- Beta value: 0.1
+- Minimum contributing length: 2
+- Maximum contributing length: 6
+
+Dynamic programming is used to count walks of different lengths efficiently. Longer walks receive smaller individual weights.
+
+This implementation counts walks, including repeated vertices, rather than exclusively simple paths.
+
+### Ranking and Output
+
+The scores are sorted in descending order. The user enters K, representing the number of predictions required.
+
+The top K predictions are displayed in the terminal and stored in:
+
+- Jaccard.txt
+- Katz.txt
+
+## 5. Error Handling
+
+The program handles missing input files, invalid integer inputs, invalid K values, empty graphs and graphs without nonexistent edges.
+
+## 6. Software Requirements
+
+- Programming language: Python 3
+- Development environment: Visual Studio Code
+- Libraries: Python standard library only
+- No external graph libraries are used.
+
+## 7. Conclusion
+
+The implementation successfully processes undirected graphs, identifies nonexistent edges, calculates prediction scores and generates ranked output files. Testing on small and full-size synthetic datasets was completed successfully. Validation against the original dataset remains pending.
